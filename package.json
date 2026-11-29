@@ -2,11 +2,6 @@
   "name": "ecommerce",
   "private": true,
   "version": "1.0.0",
-  "workspaces": [
-    "backend",
-    "admin",
-    "customer"
-  ],
   "scripts": {
     "dev": "concurrently -n backend,admin,customer -c blue,green,magenta \"npm run dev -w backend\" \"npm run dev -w admin\" \"npm run dev -w customer\"",
     "dev:backend": "npm run dev -w backend",

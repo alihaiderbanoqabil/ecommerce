@@ -84,9 +84,16 @@ userSchema.pre("save", async function () {
     this.password = await bcrypt.hash(this.password, salt);
 });
 
+userSchema.post("save", async function () {
+    // sending email
+});
+
 // Instance method to compare password
-userSchema.methods.comparePassword = async function (candidatePassword) {
+userSchema.methods.comparePassword = function (candidatePassword) {
     return bcrypt.compare(candidatePassword, this.password);
 };
 
 module.exports = mongoose.model("User", userSchema);
+// OR 
+// const User = mongoose.model('User', userSchema);
+// module.exports = User

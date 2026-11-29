@@ -28,6 +28,7 @@ const orderSchema = new mongoose.Schema(
       required: [true, "User is required"],
     },
     items: {
+      // Array of Subdocuments (Embedded Documents)
       type: [orderItemSchema],
       validate: {
         validator: (arr) => arr.length > 0,
