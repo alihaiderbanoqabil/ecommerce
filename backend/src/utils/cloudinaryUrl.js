@@ -61,6 +61,7 @@ const publicIdsFrom = (urls) => [
  */
 const destroyImages = async (urls) => {
     const publicIds = publicIdsFrom(urls);
+    console.log({ urls, publicIds });
     if (!publicIds.length) return;
 
     await Promise.all(

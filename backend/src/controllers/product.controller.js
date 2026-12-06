@@ -44,6 +44,7 @@ const getProductById = async (req, res) => {
 };
 
 const createProduct = async (req, res) => {
+    console.log(req.file, "req.files:", req.files, req.body); // Debugging line to check uploaded files
     const payload = { ...req.body };
 
     if (req.files && req.files.length) {

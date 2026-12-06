@@ -28,6 +28,7 @@ const commentRoutes = require("./routes/comment.routes");
 const statsRoutes = require("./routes/stats.routes");
 const paymentRoutes = require("./routes/payment.routes");
 const notificationRoutes = require("./routes/notification.routes");
+const demoRoutes = require("./routes/demo.routes");
 const { handleWebhook } = require("./controllers/payment.controller");
 const { initSocket } = require("./socket");
 
@@ -155,6 +156,7 @@ app.use("/api/stats", statsRoutes);
 app.use("/api/payments", paymentRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/media", require("./routes/media.routes"));
+app.use("/api/demo", demoRoutes);
 
 // Har route ke baad honi chahiye: upar jo bhi match na ho, wo yahan pakra jata hai.
 app.use(notFound);
