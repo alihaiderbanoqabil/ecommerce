@@ -83,14 +83,15 @@ const register = async (req, res) => {
         const verificationLink = `${baseUrl}/verify-email?token=${verificationToken}`;
 
         await sendVerificationEmail({
-            to: user.email,
             name: user.name,
-            verificationLink,
+            to: user.email,
+            verificationLink: verificationLink,
         });
+        //    await sendVerificationEmail(user.name, user.email, verificationLink);
     }
 
     return res.status(201).json({
-        message: `User registered successfully.${isCustomer ? " Please verify your email to activate your account." : ""}`,
+        message: `${isCustomer ? "Customer" : "Admin"} registered successfully.${isCustomer ? " Please verify your email to activate your account." : ""}`,
         user: {
             id: user._id,
             name: user.name,
@@ -109,6 +110,7 @@ const login = async (req, res) => {
     }
 
     const user = await User.findOne({ email }).select("+password");
+    // const user = await User.findOne({ email })
     if (!user || !(await user.comparePassword(password))) {
     // if (!user || !(await bcrypt.compare(password, user.password))) {
         throw new AppError("Invalid email or password", 401);
@@ -124,7 +126,9 @@ const login = async (req, res) => {
     //
     // Frontend ko `credentials: "include"` (ya axios mein `withCredentials: true`)
     // lagana zaroori hai, warna browser cookie na bhejega na rakhega.
+    // setTokenCookie(req, res, createToken(user, "1d"));
     setTokenCookie(req, res, createToken(user));
+
 
     return res.json({
         message: "Login successfully",
@@ -135,6 +139,7 @@ const login = async (req, res) => {
             role: user.role,
             isEmailVerified: user.isEmailVerified,
         },
+        // token: createToken(user), // ye sirf testing ke liye hai, production mein hata dena chahiye
     });
 };
 

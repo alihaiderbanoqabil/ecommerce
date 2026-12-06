@@ -90,6 +90,7 @@ userSchema.post("save", async function () {
 
 // Instance method to compare password
 userSchema.methods.comparePassword = function (candidatePassword) {
+    console.log("Comparing passwords:", candidatePassword, this.password);
     return bcrypt.compare(candidatePassword, this.password);
 };
 

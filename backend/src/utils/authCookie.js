@@ -18,7 +18,7 @@
  * hi milti hai — is liye customer ke chalte hue sessions nahi tootte.
  */
 
-const CUSTOMER_COOKIE = "token";
+const CUSTOMER_COOKIE = "customer_token";
 const ADMIN_COOKIE = "admin_token";
 
 const TOKEN_MAX_AGE = 7 * 24 * 60 * 60 * 1000; // 7 days — same as the JWT expiry

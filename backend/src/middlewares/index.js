@@ -79,7 +79,6 @@ const authorizeRoles = (...roles) => (req, res, next) => {
     if (!req.user) {
         throw new AppError("Login required for this action.", 401);
     }
-
     if (!roles.includes(req.user.role)) {
         throw new AppError("Forbidden: insufficient role", 403);
     }

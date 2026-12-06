@@ -16,6 +16,18 @@ class AppError extends Error {
         this.isOperational = true;
         Error.captureStackTrace(this, this.constructor);
     }
-}
+    // static greet(){
+    //     console.log("Hello from AppError!"); 
+    // }
 
+}
+// AppError.greet(); // Output: Hello from AppError!
+// const error1 = new AppError("Product not found", 404);
+// error1.greet(); // Output: Hello from AppError!
+
+// function handleCastError(err) {
+//     const message = `Invalid ${err.path}: ${err.value}`;
+//     return new AppError(message, 400);
+// }
+// handleCastError("my error")
 module.exports = AppError;

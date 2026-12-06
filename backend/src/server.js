@@ -2,6 +2,7 @@ require("dotenv").config();
 
 const express = require("express");
 const http = require("http");
+const path = require('node:path');
 // https://www.npmjs.com/package/cors
 const cors = require('cors'); 
 // https://www.npmjs.com/package/helmet
@@ -115,6 +116,7 @@ const limiter = rateLimit({
     // rakhne se hi 429 aa jata tha).
     skip: (req) => req.path.startsWith('/socket.io'),
 });
+
 app.use(limiter);
 
 // Password guessing wale routes par sakht limit — sirf nakaam koshishen
@@ -140,6 +142,8 @@ app.use(cookieParser());
 // NOTE: pehle yahan `/uploads` static serve hota tha. Ab saari images Cloudinary
 // par jati hain (middlewares/cloudinaryUpload.js) — server koi file host nahi
 // karta, is liye Render par persistent disk ki zarorat bhi nahi.
+// Serve files saved to disk
+app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
 
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
